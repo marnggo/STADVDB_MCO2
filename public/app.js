@@ -68,7 +68,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#nod
 function syncChip() {
   if (!['server0', 'server1', 'server2'].every(online)) return '';
   const ok = health.server0.rows === health.server1.rows + health.server2.rows;
-  return ok ? '<span class="chip lime">In sync with server1 + server2</span>' : '<span class="chip bad">Row counts differ</span>';
+  return ok ? '<span class="chip lime">In sync</span>' : '<span class="chip bad">Row counts differ</span>';
 }
 function nodeCard(id, compact) {
   const h = health?.[id];
