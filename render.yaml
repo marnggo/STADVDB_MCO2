@@ -1,0 +1,75 @@
+# Render Blueprint: three copies of the app, one per database node (spec: "a web application
+# loaded into each node"). They share the database settings in the env group "mco2-db";
+# each service only sets its own NODE_ID.
+#
+# Passwords are NOT here: Render env groups can't prompt for secrets, so after the Blueprint
+# is created, add SERVER0_PASSWORD, SERVER1_PASSWORD and SERVER2_PASSWORD to the "mco2-db"
+# group in the Render dashboard (see README, "Deploy to Render").
+
+envVarGroups:
+  - name: mco2-db
+    envVars:
+      - key: ISOLATION_LEVEL        # Step 3 (Bea) picks the final value
+        value: REPEATABLE READ
+      # Databases on the CCS VMs, reached through their public MySQL ports.
+      - key: SERVER0_HOST
+        value: 103.231.240.136
+      - key: SERVER0_PORT
+        value: "61003"
+      - key: SERVER1_HOST
+        value: 103.231.240.136
+      - key: SERVER1_PORT
+        value: "61004"
+      - key: SERVER2_HOST
+        value: 103.231.240.136
+      - key: SERVER2_PORT
+        value: "61005"
+      - key: SERVER0_USER
+        value: mco2
+      - key: SERVER1_USER
+        value: mco2
+      - key: SERVER2_USER
+        value: mco2
+      - key: SERVER0_DATABASE
+        value: stadvdb
+      - key: SERVER1_DATABASE
+        value: stadvdb
+      - key: SERVER2_DATABASE
+        value: stadvdb
+
+services:
+  - type: web
+    name: mco2-server0
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/config
+    envVars:
+      - key: NODE_ID
+        value: server0
+      - fromGroup: mco2-db
+
+  - type: web
+    name: mco2-server1
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/config
+    envVars:
+      - key: NODE_ID
+        value: server1
+      - fromGroup: mco2-db
+
+  - type: web
+    name: mco2-server2
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/config
+    envVars:
+      - key: NODE_ID
+        value: server2
+      - fromGroup: mco2-db

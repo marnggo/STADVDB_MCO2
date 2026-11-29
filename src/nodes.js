@@ -1,0 +1,43 @@
+// Connection pools for the 3 database nodes + health check.
+import mysql from 'mysql2/promise';
+
+export const TABLE = 'SimplifiedPayment';
+export const COLS = 'payment_id, customer_name, store_id, amount, payment_date';
+export const CENTRAL = 'server0';
+export const STORE_NODE = { 1: 'server1', 2: 'server2' }; // horizontal fragmentation on store_id
+export const NODE_IDS = ['server0', 'server1', 'server2'];
+export const SELF = NODE_IDS.includes(process.env.NODE_ID) ? process.env.NODE_ID : CENTRAL;
+
+export const pools = {};
+NODE_IDS.forEach((id, i) => {
+  const env = (k) => process.env[`${id.toUpperCase()}_${k}`];
+  pools[id] = mysql.createPool({
+    host: env('HOST'),
+    port: Number(env('PORT') || 3306),
+    user: env('USER'),
+    password: env('PASSWORD'),
+    database: env('DATABASE'),
+    connectionLimit: 10,
+    connectTimeout: 3000, // fail fast so a dead node doesn't hang the UI
+    dateStrings: true,    // keep DATETIME as 'YYYY-MM-DD HH:MM:SS', no timezone shifts
+  });
+  // Global-id safeguard (see sql/schema.sql): each node generates ids in its own residue class mod 3.
+  pools[id].pool.on('connection', (conn) =>
+    conn.query(`SET SESSION auto_increment_increment = 3, auto_increment_offset = ${i + 1}`, () => {}));
+});
+
+// Errors that mean "node unreachable" rather than "bad query".
+export const isDown = (e) =>
+  Boolean(e?.fatal) || ['ECONNREFUSED', 'ETIMEDOUT', 'EHOSTUNREACH', 'ENOTFOUND', 'ECONNRESET'].includes(e?.code);
+
+export async function health() {
+  const entries = await Promise.all(NODE_IDS.map(async (id) => {
+    try {
+      const [[r]] = await pools[id].query(`SELECT COUNT(*) AS num_rows FROM ${TABLE}`);
+      return [id, { online: true, rows: Number(r.num_rows) }];
+    } catch (e) {
+      return [id, { online: false, error: e.code || e.message }];
+    }
+  }));
+  return Object.fromEntries(entries);
+}
