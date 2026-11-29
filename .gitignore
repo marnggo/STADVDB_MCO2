@@ -5,3 +5,4 @@ CCS Cloud Access/
 # local tool settings
 .claude/
 .impeccable/
+.playwright-mcp/
