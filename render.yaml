@@ -41,6 +41,7 @@ services:
   - type: web
     name: mco2-server0
     runtime: node
+    region: singapore   # closest Render region to the databases (PH); can't be changed after creation
     plan: free
     buildCommand: npm ci --omit=dev
     startCommand: npm start
@@ -53,6 +54,7 @@ services:
   - type: web
     name: mco2-server1
     runtime: node
+    region: singapore   # closest Render region to the databases (PH); can't be changed after creation
     plan: free
     buildCommand: npm ci --omit=dev
     startCommand: npm start
@@ -65,6 +67,7 @@ services:
   - type: web
     name: mco2-server2
     runtime: node
+    region: singapore   # closest Render region to the databases (PH); can't be changed after creation
     plan: free
     buildCommand: npm ci --omit=dev
     startCommand: npm start
