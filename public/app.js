@@ -118,7 +118,7 @@ async function loadPayments() {
   }
   const rows = payData?.rows ?? [];
   rowsById = Object.fromEntries(rows.map((r) => [r.payment_id, r]));
-  $('#payContext').textContent = payData ? contextFor(payData) : 'No node can serve this right now';
+  $('#payContext').textContent = payData ? contextFor(payData) : 'Unavailable';
   $('#payRows').innerHTML = rows.map((r) => `<tr>
       <td class="id">${esc(r.payment_id)}</td><td class="name">${esc(r.customer_name)}</td><td>${storeChip(r.store_id)}</td>
       <td class="amount right">${esc(r.amount)}</td><td class="date">${esc(r.payment_date)}</td>
