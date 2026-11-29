@@ -31,11 +31,11 @@ envVarGroups:
       - key: SERVER2_USER
         value: mco2
       - key: SERVER0_DATABASE
-        value: stadvdb
+        value: distributed_db
       - key: SERVER1_DATABASE
-        value: stadvdb
+        value: distributed_db
       - key: SERVER2_DATABASE
-        value: stadvdb
+        value: distributed_db
 
 services:
   - type: web

@@ -1,7 +1,7 @@
 // Connection pools for the 3 database nodes + health check.
 import mysql from 'mysql2/promise';
 
-export const TABLE = 'SimplifiedPayment';
+export const TABLE = 'payment'; // Rachel's table in distributed_db on each VM
 export const COLS = 'payment_id, customer_name, store_id, amount, payment_date';
 export const CENTRAL = 'server0';
 export const STORE_NODE = { 1: 'server1', 2: 'server2' }; // horizontal fragmentation on store_id
