@@ -1,11 +1,3 @@
-# Render Blueprint: three copies of the app, one per database node (spec: "a web application
-# loaded into each node"). They share the database settings in the env group "mco2-db";
-# each service only sets its own NODE_ID.
-#
-# Passwords are NOT here: Render env groups can't prompt for secrets, so after the Blueprint
-# is created, add SERVER0_PASSWORD, SERVER1_PASSWORD and SERVER2_PASSWORD to the "mco2-db"
-# group in the Render dashboard (see README, "Deploy to Render").
-
 envVarGroups:
   - name: mco2-db
     envVars:

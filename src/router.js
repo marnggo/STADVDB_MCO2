@@ -1,11 +1,5 @@
-// Query router: decides which node serves each read and write, and replicates writes.
-//
-// Writes: a row lives on the central node AND on its store's fragment.
-//   - The session node writes first if it holds the row (fragment -> central, or central -> fragment).
-//   - Otherwise the central node writes first, then the fragment.
-//   - If the first node is offline, the second becomes primary; the missed copy goes to recovery.js.
-// Reads: served by one node that holds every matching row, preferring the session node;
-//   if none is up, the two fragments are queried and merged (data transparency).
+// Query router
+
 import { pools, TABLE, COLS, CENTRAL, STORE_NODE, isDown } from './nodes.js';
 import { runTransaction } from './transaction.js';
 import { onReplicationFailure } from './recovery.js';

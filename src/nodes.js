@@ -4,7 +4,7 @@ import mysql from 'mysql2/promise';
 export const TABLE = 'payment'; // Rachel's table in distributed_db on each VM
 export const COLS = 'payment_id, customer_name, store_id, amount, payment_date';
 export const CENTRAL = 'server0';
-export const STORE_NODE = { 1: 'server1', 2: 'server2' }; // horizontal fragmentation on store_id
+export const STORE_NODE = { 1: 'server1', 2: 'server2' }; 
 export const NODE_IDS = ['server0', 'server1', 'server2'];
 export const SELF = NODE_IDS.includes(process.env.NODE_ID) ? process.env.NODE_ID : CENTRAL;
 
@@ -18,15 +18,15 @@ NODE_IDS.forEach((id, i) => {
     password: env('PASSWORD'),
     database: env('DATABASE'),
     connectionLimit: 10,
-    connectTimeout: 3000, // fail fast so a dead node doesn't hang the UI
-    dateStrings: true,    // keep DATETIME as 'YYYY-MM-DD HH:MM:SS', no timezone shifts
+    connectTimeout: 3000,
+    dateStrings: true,    // 'YYYY-MM-DD HH:MM:SS'
   });
-  // Global-id safeguard (see sql/schema.sql): each node generates ids in its own residue class mod 3.
+  // Global-id safeguard (see sql/schema.sql)
   pools[id].pool.on('connection', (conn) =>
     conn.query(`SET SESSION auto_increment_increment = 3, auto_increment_offset = ${i + 1}`, () => {}));
 });
 
-// Errors that mean "node unreachable" rather than "bad query".
+// errors
 export const isDown = (e) =>
   Boolean(e?.fatal) || ['ECONNREFUSED', 'ETIMEDOUT', 'EHOSTUNREACH', 'ENOTFOUND', 'ECONNRESET'].includes(e?.code);
 

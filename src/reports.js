@@ -1,5 +1,3 @@
-// Text-based reports. Every query groups by store_id (or is a sorted top-N),
-// so it gives the same answer from the central node or from the two fragments merged.
 import { pools, TABLE, COLS, NODE_IDS, STORE_NODE } from './nodes.js';
 import { readFrom } from './router.js';
 
@@ -61,7 +59,7 @@ async function syncAudit() {
     if (Number(f1.wrong_store) || Number(f2.wrong_store)) problems.push('a fragment holds rows of the other store');
     verdict = problems.length ? `MISMATCH: ${problems.join('; ')}` : 'CONSISTENT: server1 + server2 = server0 (row count and amount total).';
   }
-  // shortcut: compares counts and sums, not row-by-row; a checksum per row would catch same-total edits.
+
   return {
     title: 'Node synchronization audit',
     servedBy: NODE_IDS,

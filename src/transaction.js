@@ -1,9 +1,6 @@
-// TransactionService: every read-write on a node goes through runTransaction().
+// TransactionService
 //
-// STEP 3 (Concurrency Control, Bea): this is the plug-in point.
-//   - Pick the isolation level with ISOLATION_LEVEL in .env (justify it in the report).
-//   - Need row locks? Do `SELECT ... FOR UPDATE` on `conn` inside the fn you pass in.
-//   - Need to slow a transaction down to demo overlap? Add a `DO SLEEP(n)` inside fn.
+// (Concurrency Control, Bea)
 import { pools } from './nodes.js';
 
 const LEVELS = ['READ UNCOMMITTED', 'READ COMMITTED', 'REPEATABLE READ', 'SERIALIZABLE'];

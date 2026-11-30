@@ -9,9 +9,9 @@ const CHECK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
 const ALERT = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>';
 
 let config;
-let health = null;          // { server0: {online, rows, error}, ... } from /api/health
-let pending = 0;            // writes waiting in the recovery queue
-const lastRows = {};        // last known row count per node, shown when it goes offline
+let health = null;          
+let pending = 0;            
+const lastRows = {};        // last known row count per node
 let offset = 0, query = {}, rowsById = {}, editing = null, deleting = null, payError = null, payData = null;
 
 const session = () => (config.nodes.includes(localStorage.getItem('sessionNode')) ? localStorage.getItem('sessionNode') : config.self);
